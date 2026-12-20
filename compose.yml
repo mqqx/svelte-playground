@@ -1,10 +1,10 @@
 # Joins the shared Traefik stack on the VPS (see ../infra/README.md, "How a service joins").
 services:
   svelte-playground:
-    # Pinned deliberately: no :latest, so a pull can never move the deployment to a
-    # different build. ops/release.sh moves this tag; to roll back, change it and run
-    # `docker compose pull && docker compose up -d` in /opt/svelte-playground.
-    image: ghcr.io/mqqx/svelte-playground:1.2.5
+    # No version here: a release is its tag, and ../infra/bin/release writes the version into the copy it
+    # sends to the host. Still no :latest, so a pull can never move the deployment to a different build.
+    # Roll back with `ops/release.sh <older version> --redeploy`.
+    image: ghcr.io/mqqx/svelte-playground:${VERSION:?set by ../infra/bin/release in the host's copy}
     container_name: svelte-playground
     restart: unless-stopped
     # nginx serving static files idles around 10 MB

@@ -4,6 +4,7 @@
 #
 #   ops/release.sh X.Y.Z              release and deploy
 #   ops/release.sh X.Y.Z --dry-run    checks and image build only, nothing pushed
+#   ops/release.sh X.Y.Z --redeploy   deploy the existing release vX.Y.Z again (rollback)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,6 +13,5 @@ RELEASE=../infra/bin/release
 
 APP=svelte-playground \
 CHECKS='check test' \
-BUMP_PACKAGE=1 \
 URL=https://svelte.hmmr.dev \
 	exec "$RELEASE" "$@"

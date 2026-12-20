@@ -20,10 +20,10 @@ reachable through Cloudflare's proxy, and DNS doesn't reveal it.
 
 It runs the type check and tests, builds the amd64 image from the `Dockerfile`
 (Node build stage, nginx runtime) and pushes it to
-`ghcr.io/mqqx/svelte-playground`. Then it sets the version in `compose.yml` and
-`package.json`, commits, tags `v1.1.0` and pushes. Finally it copies
-`compose.yml` to `/opt/svelte-playground` on the VPS, pulls and restarts the
-container, and waits until it is healthy.
+`ghcr.io/mqqx/svelte-playground`. Then it tags `v1.1.0` and pushes; the tag is
+the release, no commit pins the version. Finally it copies `compose.yml`, with
+the version written in, to `/opt/svelte-playground` on the VPS, pulls and
+restarts the container, and waits until it is healthy.
 
 Pick the version by the Conventional Commits since the last tag: `feat` bumps
 the minor version, `fix` the patch.
@@ -35,14 +35,11 @@ Docker with buildx, and the "ssh hetzner cloud" key in the SSH agent
 ## Rollback
 
 ```bash
-ssh root@<vps ip>
-cd /opt/svelte-playground
-# set the image tag in compose.yml back to the previous version, then
-docker compose pull && docker compose up -d
+ops/release.sh 1.0.9 --redeploy
 ```
 
-Also pin that version on `main`. Otherwise the next release's `compose.yml`
-looks like it continues from the broken one.
+It deploys the existing tag again, with that tag's `compose.yml`, and builds
+nothing.
 
 ## First setup
 

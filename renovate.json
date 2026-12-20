@@ -36,7 +36,7 @@
       "groupName": "minor updates"
     },
     {
-      "description": "Released and pinned by ops/release.sh, never by Renovate",
+      "description": "Released by ops/release.sh and its tag, never by Renovate",
       "matchPackageNames": [
         "ghcr.io/mqqx/**"
       ],
