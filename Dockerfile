@@ -10,7 +10,7 @@ ARG APP_VERSION=dev
 ARG APP_REVISION=
 RUN npm run build
 
-FROM nginx:1.30.8-alpine@sha256:6437a63b5c529f0e06162b3f593c0154cff6fa2ea0f94fd7c27928cb399e022d
+FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 # The nginx image lags behind Alpine's security fixes (brotli, curl, expat were
 # fixed upstream but not yet in the tag), so take them at build time
 # Changes daily (set by infra/bin/release) so the layer below is never served stale from cache
