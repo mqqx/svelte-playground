@@ -1,6 +1,7 @@
 # Build the static bundle, then serve it from nginx. The Node stage never ships:
 # the runtime image is nginx plus ~70 KB of HTML/JS/CSS.
-FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
+# Built on the machine's own platform, since the output is static files: an arm64 Mac need not emulate amd64.
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
